@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import devwebteam.project.dec.guesthouse.models.User;
@@ -19,7 +20,8 @@ public class UserServiceImpl implements UserService {
 
 	@Autowired
 	private UserRepo userRepo;
-
+	@Autowired
+	private PasswordEncoder pwdEncoder;
 	@Override
 	public List<User> getAllUsers() {
 		return userRepo.findAll();
@@ -27,8 +29,12 @@ public class UserServiceImpl implements UserService {
 
 	@Override
 	public User addUser(User userObj) {
-		if (userRepo.existsByEmail(userObj.getEmail()))
+		if (userRepo.existsByEmail(userObj.getEmail())) {
 			return null;
+		}
+			
+		String encodedPwd = pwdEncoder.encode(userObj.getPwd());
+		userObj.setPwd(encodedPwd);
 		return userRepo.save(userObj);
 	}
 
