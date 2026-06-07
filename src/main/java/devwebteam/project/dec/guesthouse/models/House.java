@@ -26,6 +26,7 @@ public class House {
 	private String adress;
 	private String description;
 	private String city;
+	private String imgLink;
 	@OneToMany(mappedBy = "house", cascade = CascadeType.ALL)
 	private List<Room> rooms;
 	@ManyToOne
@@ -38,15 +39,33 @@ public class House {
 		// TODO Auto-generated constructor stub
 	}
 
-	public House(String name, String adress, String description, String city, List<Room> rooms, User user) {
+
+
+	public String getImgLink() {
+		return imgLink;
+	}
+
+
+
+	public void setImgLink(String imgLink) {
+		this.imgLink = imgLink;
+	}
+
+
+
+	public House(String name, String adress, String description, String city, String imgLink, List<Room> rooms,
+			User user) {
 		super();
 		this.name = name;
 		this.adress = adress;
 		this.description = description;
 		this.city = city;
+		this.imgLink = imgLink;
 		this.rooms = rooms;
 		this.user = user;
 	}
+
+
 
 	public String getName() {
 		return name;
@@ -100,10 +119,14 @@ public class House {
 		return id;
 	}
 
+
+
 	@Override
 	public String toString() {
 		return "House [id=" + id + ", name=" + name + ", adress=" + adress + ", description=" + description + ", city="
-				+ city + ", room=" + rooms + ", user=" + user + "]";
+				+ city + ", imgLink=" + imgLink + ", rooms=" + rooms + ", user=" + user + "]";
 	}
+
+	
 
 }

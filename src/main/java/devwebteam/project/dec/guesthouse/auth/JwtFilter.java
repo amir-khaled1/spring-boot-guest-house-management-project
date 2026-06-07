@@ -36,7 +36,7 @@ public class JwtFilter extends OncePerRequestFilter {
 			throws ServletException, IOException {
 
 		String path = request.getServletPath();
-		if (path.equals("/api/users/login") || path.equals("/api/users/register")) {
+		if (path.equals("/api/users/login") || path.equals("/api/users/signup")) {
 			filterChain.doFilter(request, response);
 			return;
 		}
